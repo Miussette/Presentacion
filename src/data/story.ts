@@ -11,12 +11,19 @@ export type Scene = {
 };
 
 export const story: Record<string, Scene> = {
-    intro: {
+    videoIntro: {
         video: "/videos/intro.mp4",
+        text: "Video de introducción",
+        next: "intro"
+    },
+
+    intro: {
+        video: "",
         text: "",
         options: [
             { text: "Ver escenario 1 ", next: "mal" },
-            { text: "Ver escenario 2 ", next: "bien" }
+            { text: "Ver escenario 2 ", next: "bien" },
+            { text: "Ver conclusión", next: "conclusion" }
         ]
     },
 
@@ -33,12 +40,12 @@ export const story: Record<string, Scene> = {
     },
 
     conclusion_mal: {
-        video: "/videos/final_mal.mp4",
-        text: "❌ Cliente insatisfecho."
+        video: "/videos/conclusion.mp4",
+        text: "Conclusion."
     },
 
-    conclusion_bien: {
-        video: "/videos/final_bien.mp4",
-        text: "✅ Cliente satisfecho."
+    conclusion: {
+        video: "/videos/conclusion.mp4",
+        text: "Video de conclusión."
     }
 };

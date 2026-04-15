@@ -4,11 +4,12 @@ import situacionImg from "./assets/situacion.png";
 import "./App.css";
 
 export default function App() {
-  const [scene, setScene] = useState("intro");
+  const [scene, setScene] = useState("videoIntro");
   const [showOptions, setShowOptions] = useState(false);
 
   const current = story[scene];
   const isIntro = scene === "intro";
+  const isVideoIntro = scene === "videoIntro";
   const isConclusion = !current.options && !current.next;
 
   return (
@@ -73,8 +74,22 @@ export default function App() {
         </div>
       )}
 
-      {/* BOTÓN CONTINUAR */}
-      {!current.options && current.next && showOptions && (
+      {/* BOTÓN SIGUIENTE (videoIntro → intro, siempre visible) */}
+      {isVideoIntro && (
+        <button
+          className="button"
+          style={{ marginTop: "20px" }}
+          onClick={() => {
+            setScene("intro");
+            setShowOptions(false);
+          }}
+        >
+          Siguiente
+        </button>
+      )}
+
+      {/* BOTÓN CONTINUAR (otras escenas, después del video) */}
+      {!isVideoIntro && !current.options && current.next && showOptions && (
         <button
           className="button"
           onClick={() => {
@@ -87,7 +102,7 @@ export default function App() {
       )}
 
       {/* BOTÓN VOLVER AL INICIO */}
-      {!isIntro && (
+      {!isIntro && !isVideoIntro && (
         <button
           className="button"
           style={{ marginTop: "20px", backgroundColor: "#4a90d9" }}
@@ -96,7 +111,7 @@ export default function App() {
             setShowOptions(false);
           }}
         >
-          Volver al inicio
+          Volver al contexto
         </button>
       )}
     </div>
