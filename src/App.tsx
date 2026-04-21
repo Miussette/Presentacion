@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { story } from "./data/story";
 import situacionImg from "./assets/situacion.png";
 import "./App.css";
 
 export default function App() {
-  const [scene, setScene] = useState("videoIntro");
+   const [scene, setScene] = useState("videoIntro");
   const [showOptions, setShowOptions] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const current = story[scene];
   const isIntro = scene === "intro";
@@ -27,12 +29,38 @@ export default function App() {
           />
         ) : (
           /* VIDEO EN LAS DEMÁS ESCENAS */
-          <video
-            key={scene}
-            src={current.video}
-            autoPlay
-            onEnded={() => setShowOptions(true)}
-          />
+          <>
+            <video
+              ref={videoRef}
+              key={scene}
+              src={current.video}
+              autoPlay
+              playsInline
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              onEnded={() => setShowOptions(true)}
+            />
+            {isVideoIntro && !isPlaying && (
+              <div 
+                className="overlay" 
+                style={{ 
+                  display: "flex", 
+                  justifyContent: "center", 
+                  alignItems: "center", 
+                  background: "rgba(0,0,0,0.5)",
+                  cursor: "pointer" 
+                }}
+                onClick={() => videoRef.current?.play()}
+              >
+                <div className="play-button">
+                  <svg width="60" height="60" viewBox="0 0 24 24" fill="white">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <p style={{ marginTop: "10px", fontWeight: "bold" }}>Reproducir Introducción</p>
+                </div>
+              </div>
+            )}
+          </>
         )}
 
         {/* OVERLAY DE OPCIONES (solo en videos) */}
