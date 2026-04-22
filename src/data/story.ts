@@ -41,11 +41,11 @@ export const story: Record<string, Scene> = {
 
     conclusion_mal: {
         video: "/videos/conclusion.mp4",
-        text: "Conclusion."
+        text: "Conclusión."
     },
 
     conclusion: {
         video: "/videos/conclusion.mp4",
-        text: "Video de conclusión."
+        text: "Conclusión."
     }
 };
